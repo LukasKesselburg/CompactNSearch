@@ -237,7 +237,7 @@ NeighborhoodSearch::update_point_sets()
 #ifdef _MSC_VER
 	concurrency::parallel_for_each
 #else
-	__gnu_parallel::for_each
+	std::for_each
 #endif
 	(m_point_sets.begin(), m_point_sets.end(), [&](PointSet& d)
 	{
@@ -316,7 +316,7 @@ NeighborhoodSearch::erase_empty_entries(std::vector<unsigned int> const& to_dele
 #ifdef _MSC_VER
 	concurrency::parallel_for_each
 #else
-	__gnu_parallel::for_each
+	std::for_each
 #endif
 	(kvps.begin(), kvps.end(), [&](std::pair<HashKey const, unsigned int>* kvp_)
 	{
@@ -414,7 +414,7 @@ NeighborhoodSearch::query()
 #ifdef _MSC_VER
 	concurrency::parallel_for_each
 #else
-	__gnu_parallel::for_each
+	std::for_each
 #endif
 	(kvps.begin(), kvps.end(), [&](std::pair<HashKey const, unsigned int> const* kvp_)
 	{
@@ -474,7 +474,7 @@ NeighborhoodSearch::query()
 #ifdef _MSC_VER
 	concurrency::parallel_for_each
 #else
-	__gnu_parallel::for_each
+	std::for_each
 #endif
 	(kvps.begin(), kvps.end(), [&](std::pair<HashKey const, unsigned int> const* kvp_)
 	{
