@@ -154,9 +154,9 @@ advect()
 #ifdef _MSC_VER
 	concurrency::parallel_for_each
 #else
-	__gnu_parallel::for_each
+	std::for_each
 #endif
-	(positions.begin(), positions.end(), [&](std::array<Real, 3>& x)
+	(std::execution::par, positions.begin(), positions.end(), [&](std::array<Real, 3>& x)
 	{
 		std::array<Real, 3> v = enright_velocity_field(x);
 		x[0] += static_cast<Real>(0.005) * v[0];

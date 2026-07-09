@@ -15,5 +15,9 @@ namespace CompactNSearch
 #ifdef _MSC_VER
 	#include <ppl.h>
 #else
-	#include <parallel/algorithm>
+	// #include <parallel/algorithm>
+	#include <limits>
+	#include <cmath>
+	#include <algorithm>
+	#include <execution>
 #endif

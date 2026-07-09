@@ -6,8 +6,6 @@
 #include <numeric>
 #include <array>
 #include <cstdint>
-#include <limits>
-#include <algorithm>
 
 
 namespace CompactNSearch
@@ -237,9 +235,9 @@ NeighborhoodSearch::update_point_sets()
 #ifdef _MSC_VER
 	concurrency::parallel_for_each
 #else
-	__gnu_parallel::for_each
+	std::for_each
 #endif
-	(m_point_sets.begin(), m_point_sets.end(), [&](PointSet& d)
+	(std::execution::par_unseq, m_point_sets.begin(), m_point_sets.end(), [&](PointSet& d)
 	{
 		if (d.is_dynamic()) 
 		{
@@ -316,9 +314,9 @@ NeighborhoodSearch::erase_empty_entries(std::vector<unsigned int> const& to_dele
 #ifdef _MSC_VER
 	concurrency::parallel_for_each
 #else
-	__gnu_parallel::for_each
+	std::for_each
 #endif
-	(kvps.begin(), kvps.end(), [&](std::pair<HashKey const, unsigned int>* kvp_)
+	(std::execution::par_unseq, kvps.begin(), kvps.end(), [&](std::pair<HashKey const, unsigned int>* kvp_)
 	{
 		auto& kvp = *kvp_;
 
@@ -414,9 +412,9 @@ NeighborhoodSearch::query()
 #ifdef _MSC_VER
 	concurrency::parallel_for_each
 #else
-	__gnu_parallel::for_each
+	std::for_each
 #endif
-	(kvps.begin(), kvps.end(), [&](std::pair<HashKey const, unsigned int> const* kvp_)
+	(std::execution::par_unseq, kvps.begin(), kvps.end(), [&](std::pair<HashKey const, unsigned int> const* kvp_)
 	{
 		auto const& kvp = *kvp_;
 		HashEntry const& entry = m_entries[kvp.second];
@@ -474,9 +472,9 @@ NeighborhoodSearch::query()
 #ifdef _MSC_VER
 	concurrency::parallel_for_each
 #else
-	__gnu_parallel::for_each
+	std::for_each
 #endif
-	(kvps.begin(), kvps.end(), [&](std::pair<HashKey const, unsigned int> const* kvp_)
+	(std::execution::par_unseq, kvps.begin(), kvps.end(), [&](std::pair<HashKey const, unsigned int> const* kvp_)
 	{
 		auto const& kvp = *kvp_;
 		HashEntry const& entry = m_entries[kvp.second];
